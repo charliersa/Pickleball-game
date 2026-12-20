@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#102e2d">
+  <title>雙打競技場｜進擊的匹克團</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand"><span>✳</span>進擊的匹克團</div>
+    <div class="badge">DOUBLES CLUB / 雙打試玩版</div>
+    <!-- LINE 登入區：line.js 初始化成功才會顯示 -->
+    <div class="line-box" id="lineBox" hidden>
+      <button class="line-btn" id="lineLogin" type="button" hidden>LINE 登入</button>
+      <span class="line-profile" id="lineProfile" hidden>
+        <img id="lineAvatar" alt="" hidden>
+        <span id="lineName"></span>
+        <button class="ghost line-logout" id="lineLogout" type="button">登出</button>
+      </span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- ===== 遊戲區 ===== -->
+    <section class="arena" aria-label="匹克球遊戲">
+      <div class="scorebar">
+        <div class="team">我方・青檸<small id="teamAName">你 ＋ 電腦隊友</small></div>
+        <div class="score">
+          <span id="scoreA">0</span><span class="score-sep">:</span><span id="scoreB">0</span>
+        </div>
+        <div class="team team-right">對手・珊瑚<small>電腦雙人組</small></div>
+      </div>
+
+      <div class="courtbox">
+        <canvas id="game" width="520" height="660"
+                aria-label="雙打球場：使用方向鍵移動，滑動揮拍區瞄準，放開擊球"></canvas>
+        <div class="overlay" id="overlay">
+          <div class="dialog">
+            <div class="eyebrow">LET’S PLAY DOUBLES</div>
+            <h2 id="title">四人球場，<br>準備開打。</h2>
+            <p id="description">你與電腦隊友並肩作戰。<br>靠近球，按住「滑動揮拍」往想打的方向滑，放開出拍！</p>
+            <button id="start">開始雙打</button>
+            <button class="line-btn line-share" id="lineShare" type="button" hidden>分享戰績到 LINE</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="status" id="status" role="status">單人試玩 · 每球得分 · 7 分制</div>
+
+      <div class="serve-panel" id="servePanel" hidden>
+        <span id="serveHint">準備好再發球，沒有倒數</span>
+        <button id="serve" type="button">發球</button>
+      </div>
+
+      <div class="shot-readout">
+        <span id="shotType">短線丁克 · 長線抽球</span>
+        <div class="power-track" aria-hidden="true"><span id="powerFill"></span></div>
+      </div>
+
+      <div class="controls">
+        <div class="stick" id="stick" aria-label="按住後滑動移動：依手指方向前進，放開停止">
+          <div class="knob" id="knob"></div>
+        </div>
+        <div>
+          <div class="rally">本回合擊球 <b id="rally">0</b></div>
+          <button class="switch" id="switch">切換隊員</button>
+        </div>
+        <button class="action" id="hit" aria-label="按住滑動瞄準，放開揮拍">
+          <span class="hit-label">滑動揮拍<small>放開出拍</small></span>
+          <svg class="aim-icon" viewBox="0 0 90 90" aria-hidden="true">
+            <g id="aimArrow">
+              <path d="M45 66V20M31 34L45 20L59 34" fill="none" stroke="#193c2e" stroke-width="5"
+                    stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===== 側欄說明 ===== -->
+    <aside class="sidebar">
+      <div class="eyebrow">PICKLEBALL / 2 VS 2</div>
+      <h1>一起上場。<br><em>打出默契。</em></h1>
+      <p class="intro">一拍接一拍，守住你的半場。<br>現在就來一場輕鬆的雙打練習。</p>
+
+      <div class="mode">
+        <strong>雙打練習模式</strong>
+        <p>你控制 1 人，其他 3 人由電腦操作。可用 LINE 登入並分享戰績；尚未提供四人連線。</p>
+      </div>
+
+      <div class="setting">
+        <label for="difficulty">對手強度</label>
+        <select id="difficulty">
+          <option value="easy">輕鬆練習</option>
+          <option value="normal">標準挑戰</option>
+        </select>
+      </div>
+
+      <div class="hint">
+        左側按住滑動移動，放開停止<br>
+        <span class="keys">W A S D</span> 或方向鍵移動<br>
+        右側滑動瞄準，短線丁克、長線抽球，放開出拍<br>
+        <span class="keys">空白鍵</span> 依上次方向與力道揮拍 ·
+        <span class="keys">Q</span> 切換隊員 ·
+        <span class="keys">P</span> 暫停
+      </div>
+
+      <div class="bottom">
+        <button class="ghost" id="pause">暫停</button>
+        <button class="ghost" id="reset">重新開賽</button>
+      </div>
+
+      <div class="legend">
+        <span><i class="dot"></i>青檸隊／你</span>
+        <span><i class="dot orange"></i>珊瑚隊／電腦</span>
+      </div>
+
+      <details>
+        <summary>試玩規則與操作提示</summary>
+        <p>每球得分，先達 7 分且領先 2 分獲勝。每分交替發球，沒有自動倒數。我方發球時按「發球」；輪到電腦時按「準備接發球」，確認後才會出球。發球等待期間球員保持站位，揮拍不會啟動發球。發球員站在底線外，出球後可移入場內。球落地兩次未回擊即失分；擊球失誤出界則對方得分。</p>
+        <p>球的虛線圈代表預計落點。左側移動區以手指按下處為起點，往哪裡滑就往哪裡移動；滑得越遠移動越快，斜向與轉向都支援，放開立即停止。右側按住後滑動瞄準、放開出拍。拖曳越短，球速越慢、落點越近，形成丁克；拖曳越長，球速越快、球路越平且落點越遠，形成抽球。長度拉到約 120 像素為最大力道，超過後不再增加。丁克適合靠近網前使用，從底線打太短可能無法過網；以落點預覽為準。往上滑是直球，往左上或右上滑是斜線球；球從角色位置沿滑動方向飛出，移動方向不會改變擊球方向。白色箭頭與空心圓預覽出球路線與落點，紅色表示預計出界或未過網。單純點一下不出拍；按住不放也不會連續揮拍。電腦可用滑鼠拖曳，或按空白鍵依上次方向出拍（預設朝前、中等力道）。淡綠區為廚房區（非截擊區）。球員可進入，但在區內或踩線時截擊未落地的球，會判犯規並由對方得分；球落地後可在區內回擊。球員圓形範圍代表落腳區域，橘色外圈表示碰到廚房區。此版尚未實作截擊後慣性入區、正式雙發球輪替與雙彈跳判定。</p>
+      </details>
+    </aside>
+  </main>
+
+  <footer>進擊的匹克團 · 網頁雙打原型 v1 · 手機與桌面皆可操作</footer>
+
+  <script src="game.js"></script>
+  <!-- LINE LIFF SDK：離線時載入失敗也不影響遊戲 -->
+  <script src="https://static.line-scdn.net/liff/edge/2/sdk.js" charset="utf-8"></script>
+  <script src="line.js"></script>
+</body>
+</html>

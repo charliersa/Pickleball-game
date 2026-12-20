@@ -1,0 +1,387 @@
+/* ==========================================================
+   進擊的匹克團・雙打競技場 樣式
+   ========================================================== */
+
+/* ---------- 基礎 ---------- */
+:root {
+  font-family: system-ui, -apple-system, 'Noto Sans TC', sans-serif;
+  color: #eaf4ef;
+  background: #0b2425;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: radial-gradient(ellipse at 50% 30%, #214d43, #0b2425 70%);
+}
+
+button,
+select { font: inherit; }
+
+button {
+  cursor: pointer;
+  border: 0;
+  border-radius: 12px;
+  font-weight: 750;
+  padding: 12px 18px;
+  background: #d7fb70;
+  color: #172a23;
+  touch-action: manipulation;
+}
+button:hover { filter: brightness(1.1); }
+button:focus-visible,
+select:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+
+.ghost {
+  color: #dfeae4;
+  background: #25433d;
+  border: 1px solid #456358;
+}
+
+select {
+  border-radius: 8px;
+  border: 1px solid #537263;
+  background: #17392e;
+  color: white;
+  padding: 8px;
+}
+
+/* ---------- 頁首與版面 ---------- */
+header {
+  max-width: 1140px;
+  margin: auto;
+  padding: 22px 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.brand { font-size: 18px; font-weight: 800; }
+.brand span {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-right: 9px;
+  border-radius: 50%;
+  background: #d7fb70;
+  color: #153b32;
+}
+
+.badge { font-size: 13px; letter-spacing: 1px; color: #b9cdc3; }
+
+.layout {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 24px 24px;
+  display: grid;
+  grid-template-columns: minmax(300px, 580px) 300px;
+  gap: 44px;
+  justify-content: center;
+  align-items: center;
+}
+
+footer {
+  text-align: center;
+  font-size: 12px;
+  color: #769c86;
+  padding: 0 20px 16px;
+}
+
+/* ---------- 計分列 ---------- */
+.arena { position: relative; }
+
+.scorebar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  background: #112e29;
+  border: 1px solid #3a5c4d;
+  border-radius: 16px 16px 0 0;
+}
+
+.team { font-size: 14px; }
+.team small { display: block; color: #9db7a9; margin-top: 4px; }
+.team-right { text-align: right; }
+
+.score {
+  font-size: 32px;
+  letter-spacing: 9px;
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+}
+.score-sep { color: #688574; font-size: 20px; }
+
+/* ---------- 球場畫布與遮罩 ---------- */
+.courtbox {
+  position: relative;
+  background: #376a55;
+  border-radius: 0 0 16px 16px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px #0005;
+}
+
+canvas {
+  width: 100%;
+  display: block;
+  max-height: 65dvh;
+  aspect-ratio: 520 / 660;
+  object-fit: contain;
+  touch-action: none;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #08282090;
+  backdrop-filter: blur(4px);
+}
+.overlay[hidden] { display: none; }
+
+.dialog { text-align: center; max-width: 320px; padding: 28px 24px; }
+.dialog h2 { font-size: 32px; margin: 12px 0; }
+.dialog p { color: #d6e6dc; font-size: 16px; line-height: 1.8; }
+.dialog button { width: 100%; padding: 16px; }
+
+/* ---------- 狀態列、發球、力道 ---------- */
+.status {
+  height: 34px;
+  text-align: center;
+  padding: 8px;
+  font-size: 14px;
+  color: #d7fb70;
+}
+
+.serve-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 6px 12px 10px;
+  padding: 10px;
+  background: #15382e;
+  border: 1px solid #55734b;
+  border-radius: 12px;
+}
+.serve-panel[hidden] { display: none; }
+.serve-panel span { font-size: 14px; color: #c3d8bb; }
+.serve-panel button { white-space: nowrap; }
+.serve-panel button:disabled { opacity: .5; cursor: default; }
+
+.shot-readout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 27px;
+  font-size: 13px;
+  color: #d7edcf;
+}
+
+.power-track {
+  width: 90px;
+  height: 5px;
+  border-radius: 4px;
+  background: #ffffff20;
+  overflow: hidden;
+}
+.power-track span {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: #d7fb70;
+  transition: width .05s linear;
+}
+
+/* ---------- 觸控操作區 ---------- */
+.controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  gap: 14px;
+}
+
+/* 移動搖桿 */
+.stick {
+  position: relative;
+  width: 106px;
+  height: 106px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #ffffff0c;
+  border: 1px solid #7b9a6c66;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.stick.active { border-color: #d7fb70; background: #d7fb701a; }
+.stick:before {
+  content: '移動';
+  position: absolute;
+  bottom: 5px;
+  font-size: 12px;
+  color: #86a391;
+}
+
+.knob {
+  width: 46px;
+  height: 46px;
+  background: #b5d3ac33;
+  border: 1px solid #bcd5b5;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* 揮拍按鈕 */
+.action {
+  position: relative;
+  width: 90px;
+  height: 90px;
+  padding: 6px;
+  border-radius: 50%;
+  box-shadow: 0 6px 0 #7c9844;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.action > * { pointer-events: none; }
+.action small { font-size: 12px; display: block; font-weight: 500; margin-top: 4px; }
+.action.aiming { background: #f0ffb3; box-shadow: 0 0 0 9px #d7fb7022; }
+.action.aiming .aim-icon { display: block; }
+.action.aiming .hit-label { visibility: hidden; }
+
+.aim-icon {
+  display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.switch { font-size: 14px; padding: 10px; color: #dce9df; background: #2a4738; }
+
+.rally { text-align: center; color: #a9c6b4; font-size: 13px; }
+.rally b { display: block; font-size: 22px; color: white; }
+
+/* ---------- 側欄 ---------- */
+.eyebrow { color: #d7fb70; font-size: 13px; font-weight: 750; letter-spacing: 3px; }
+
+h1 { font-size: 44px; line-height: 1.2; margin: 14px 0 20px; letter-spacing: -1px; }
+h1 em { color: #d7fb70; font-style: normal; }
+
+.intro { color: #abc4b6; line-height: 1.8; font-size: 16px; }
+
+.mode {
+  margin: 24px 0;
+  padding: 18px;
+  border: 1px solid #416052;
+  border-radius: 14px;
+  background: #15382e;
+}
+.mode strong { display: block; font-size: 16px; }
+.mode p { font-size: 14px; line-height: 1.7; color: #b7cbbf; margin: 8px 0 0; }
+
+.setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  margin: 20px 0;
+}
+
+.hint { font-size: 14px; color: #a9c0b2; line-height: 1.9; }
+
+.keys {
+  display: inline-block;
+  margin: 0 2px;
+  padding: 0 6px;
+  border: 1px solid #5b7968;
+  border-bottom-width: 3px;
+  border-radius: 5px;
+  color: white;
+  font-size: 13px;
+}
+
+.bottom { display: flex; justify-content: space-between; gap: 10px; margin-top: 20px; }
+.bottom button { flex: 1; font-size: 14px; }
+
+.legend { display: flex; gap: 16px; font-size: 13px; margin-top: 20px; color: #bcd0c3; }
+
+.dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 5px;
+  border-radius: 50%;
+  background: #d7fb70;
+}
+.dot.orange { background: #ff986f; }
+
+details { margin-top: 22px; font-size: 14px; color: #aec8b9; line-height: 1.8; }
+summary { cursor: pointer; color: #e1eadf; }
+
+/* ---------- LINE ---------- */
+[hidden] { display: none !important; }
+
+.line-box { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+
+.line-btn { background: #06c755; color: #fff; padding: 8px 14px; }
+
+.line-profile { display: flex; align-items: center; gap: 8px; }
+.line-profile img { width: 30px; height: 30px; border-radius: 50%; }
+.line-logout { padding: 6px 10px; font-size: 12px; }
+
+.dialog .line-share { margin-top: 10px; padding: 14px; }
+
+/* ---------- 手機版 ---------- */
+@media (max-width: 760px) {
+  header { padding: 12px 16px; }
+  .badge { font-size: 11px; }
+
+  .layout {
+    display: flex;
+    flex-direction: column;
+    padding: 0 12px 18px;
+    gap: 10px;
+  }
+  .arena,
+  .sidebar { width: 100%; max-width: 480px; }
+
+  .sidebar h1,
+  .sidebar > .eyebrow,
+  .intro,
+  .legend { display: none; }
+
+  .mode { margin: 6px 0; padding: 12px; }
+  .mode strong { font-size: 14px; }
+  .mode p { font-size: 13px; }
+  .setting { margin: 12px 0; }
+  .hint { font-size: 13px; }
+  .bottom { margin: 12px 0; }
+  details { margin-top: 12px; }
+
+  canvas { max-height: 55dvh; }
+  .scorebar { padding: 8px 15px; }
+  .score { font-size: 27px; }
+  .controls { padding: 5px 16px; }
+  .stick { width: 90px; height: 90px; }
+  .action { width: 80px; height: 80px; }
+}
