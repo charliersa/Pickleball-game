@@ -9,7 +9,7 @@
    ========================================================== */
 
 // 在 LINE Developers 建立 LIFF app 後，把 LIFF ID 貼在這裡，例如 '2001234567-AbCdEfGh'
-const LIFF_ID = '2012621364-BTCqnFfK';
+const LIFF_ID = '';
 
 const lineUi = {
   box: $('lineBox'),
